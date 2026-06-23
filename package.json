@@ -1,0 +1,15 @@
+{
+  "name": "http-probe-tester",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "local": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@vercel/edge-config": "^1.0.0"
+  },
+  "devDependencies": {
+    "vercel": "^54.15.0"
+  }
+}
