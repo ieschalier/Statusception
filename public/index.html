@@ -278,8 +278,9 @@
   };
 
   const LS_KEY = 'http-probe-uuid';
-  let uuid = localStorage.getItem(LS_KEY);
-  if (!uuid) { uuid = crypto.randomUUID(); localStorage.setItem(LS_KEY, uuid); }
+  const _param = new URLSearchParams(location.search).get('uuid');
+  let uuid = _param || localStorage.getItem(LS_KEY) || crypto.randomUUID();
+  localStorage.setItem(LS_KEY, uuid);
 
   let currentStatus = 200;
   let lastHitValue  = null;
@@ -327,6 +328,7 @@
 
   function renderUrl() {
     document.getElementById('urlBox').textContent = probeUrl();
+    history.replaceState(null, '', `/?uuid=${uuid}`);
   }
 
   // ── API ───────────────────────────────────────────────────────────────────
@@ -407,6 +409,7 @@
     renderUrl();
     loadConfig();
     document.getElementById('testResult').classList.remove('visible');
+    startPolling();
   });
 
   document.getElementById('testBtn').addEventListener('click', async () => {
